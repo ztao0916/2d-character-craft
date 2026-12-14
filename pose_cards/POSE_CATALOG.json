@@ -1,0 +1,42 @@
+{
+  "version": "1.0",
+  "layout": "4:3 2x4 (1600x1200)",
+  "cards": {
+    "topdown4": {
+      "green": {
+        "idle": {
+          "S": "pose_cards/topdown4/green/pose_idle_S_2x4.png",
+          "E": "pose_cards/topdown4/green/pose_idle_E_2x4.png",
+          "N": "pose_cards/topdown4/green/pose_idle_N_2x4.png"
+        },
+        "walk": {
+          "S": "pose_cards/topdown4/green/pose_walk_S_2x4.png",
+          "E": "pose_cards/topdown4/green/pose_walk_E_2x4.png",
+          "N": "pose_cards/topdown4/green/pose_walk_N_2x4.png"
+        },
+        "run": {
+          "S": "pose_cards/topdown4/green/pose_run_S_2x4.png",
+          "E": "pose_cards/topdown4/green/pose_run_E_2x4.png",
+          "N": "pose_cards/topdown4/green/pose_run_N_2x4.png"
+        }
+      },
+      "magenta": {
+        "idle": {
+          "S": "pose_cards/topdown4/magenta/pose_idle_S_2x4.png",
+          "E": "pose_cards/topdown4/magenta/pose_idle_E_2x4.png",
+          "N": "pose_cards/topdown4/magenta/pose_idle_N_2x4.png"
+        },
+        "walk": {
+          "S": "pose_cards/topdown4/magenta/pose_walk_S_2x4.png",
+          "E": "pose_cards/topdown4/magenta/pose_walk_E_2x4.png",
+          "N": "pose_cards/topdown4/magenta/pose_walk_N_2x4.png"
+        },
+        "run": {
+          "S": "pose_cards/topdown4/magenta/pose_run_S_2x4.png",
+          "E": "pose_cards/topdown4/magenta/pose_run_E_2x4.png",
+          "N": "pose_cards/topdown4/magenta/pose_run_N_2x4.png"
+        }
+      }
+    }
+  }
+}

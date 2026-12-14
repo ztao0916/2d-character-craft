@@ -1,0 +1,81 @@
+{
+  "character": "nezha",
+  "style": "2026_modern_guofeng_2d",
+  "perspective": "topdown4",
+  "cellSize": 256,
+  "columns": 8,
+  "rows": 4,
+  "sheetSize": [
+    2048,
+    1024
+  ],
+  "rowOrder": [
+    "S",
+    "E",
+    "N",
+    "W"
+  ],
+  "pivot": {
+    "x": 128,
+    "y": 236
+  },
+  "godot4": {
+    "textureFilter": "Linear",
+    "hframes": 8,
+    "vframes": 4,
+    "centered": true,
+    "offsetY": -108,
+    "recommendedFps": 9,
+    "ySortEnabled": true
+  },
+  "qc": {
+    "S": {
+      "scale": 0.672,
+      "heightRangePx": [
+        206,
+        211
+      ],
+      "widthRangePx": [
+        132,
+        132
+      ],
+      "headCenterXRange": [
+        128.2,
+        128.2
+      ]
+    },
+    "E": {
+      "scale": 0.7035,
+      "heightRangePx": [
+        205,
+        213
+      ],
+      "widthRangePx": [
+        94,
+        114
+      ],
+      "headCenterXRange": [
+        127.8,
+        128.4
+      ]
+    },
+    "N": {
+      "scale": 0.7035,
+      "heightRangePx": [
+        203,
+        212
+      ],
+      "widthRangePx": [
+        133,
+        134
+      ],
+      "headCenterXRange": [
+        127.5,
+        128.2
+      ]
+    },
+    "W": {
+      "mirroredFrom": "E"
+    }
+  }
+}

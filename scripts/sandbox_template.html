@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>__CHAR_NAME__ · 2026 现代国风 2D 四向 WASD 试走沙盒</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: #1b1815;
+      color: #f3ece0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px;
+      min-height: 100vh;
+    }
+    h1 { font-size: 20px; margin: 0 0 8px; color: #f6d594; }
+    .sub { font-size: 13px; color: #b9ae9d; margin-bottom: 14px; }
+    .controls {
+      display: flex; gap: 16px; flex-wrap: wrap; align-items: center;
+      background: #27221d; border: 1px solid #3c342b;
+      padding: 10px 16px; border-radius: 10px; margin-bottom: 14px; font-size: 13px;
+    }
+    label { display: flex; align-items: center; gap: 6px; }
+    canvas {
+      border-radius: 12px; border: 2px solid #4a3f33;
+      box-shadow: 0 18px 48px rgba(0,0,0,0.55); background: #e8decb; display: block;
+    }
+    .badge { padding: 2px 8px; border-radius: 6px; background: #3a3026; color: #f6d594; font-weight: 600; }
+    .keys { margin-top: 12px; font-size: 13px; color: #c5baa8; }
+    kbd { background: #332c24; border: 1px solid #594c3d; border-radius: 4px; padding: 2px 7px; font-size: 12px; color: #f6e7c8; }
+  </style>
+</head>
+<body>
+  <h1>__CHAR_NAME__ · 2026 现代国风 2D 四向 WASD 试走沙盒</h1>
+  <div class="sub">精灵表：<code>__SPRITE_FILE__</code>（4 向 × 8 帧 · 平滑抗锯齿 · 支持 Y-Sort 遮挡）</div>
+
+  <div class="controls">
+    <label>FPS：<input id="fps" type="range" min="4" max="15" value="__DEFAULT_FPS__" /><span id="fpsVal" class="badge">__DEFAULT_FPS__</span></label>
+    <label>移速：<input id="speed" type="range" min="80" max="320" value="185" /><span id="spdVal" class="badge">185</span></label>
+    <label>缩放：<input id="scale" type="range" min="0.4" max="1.2" step="0.1" value="0.7" /><span id="sclVal" class="badge">0.7x</span></label>
+    <label><input id="autoDemo" type="checkbox" checked /> 自动巡逻演示</label>
+    <span>当前朝向：<span id="dirLabel" class="badge">S (下)</span></span>
+  </div>
+
+  <canvas id="stage" width="900" height="540"></canvas>
+  <div class="keys">按 <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> 或方向键移动（支持绕红柱 Y-Sort 前后遮挡验证）</div>
+
+  <script>
+    const canvas = document.getElementById('stage');
+    const ctx = canvas.getContext('2d');
+    const fpsEl = document.getElementById('fps');
+    const spdEl = document.getElementById('speed');
+    const sclEl = document.getElementById('scale');
+    const autoEl = document.getElementById('autoDemo');
+    const dirLabel = document.getElementById('dirLabel');
+
+    const CELL = __CELL__;
+    const FOOT_Y = __FOOT_Y__;
+    const ROW_NAMES = ['S (下)', 'E (右)', 'N (上)', 'W (左)'];
+
+    const sprite = new Image();
+    sprite.src = './__SPRITE_FILE__';
+
+    const keys = {};
+    window.addEventListener('keydown', e => {
+      if (['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' '].includes(e.key)) e.preventDefault();
+      keys[e.key.toLowerCase()] = true;
+      autoEl.checked = false;
+    });
+    window.addEventListener('keyup', e => { keys[e.key.toLowerCase()] = false; });
+
+    const player = { x: 450, y: 310, dir: 0, frame: 0, acc: 0 };
+    const pillars = [
+      { x: 260, y: 230, h: 120 }, { x: 640, y: 230, h: 120 },
+      { x: 260, y: 410, h: 120 }, { x: 640, y: 410, h: 120 },
+    ];
+    const route = [{ x: 600, y: 310 }, { x: 600, y: 190 }, { x: 300, y: 190 }, { x: 300, y: 420 }, { x: 600, y: 420 }];
+    let wp = 0;
+
+    function drawCourtyard() {
+      const tile = 60;
+      for (let y = 0; y < canvas.height; y += tile) {
+        for (let x = 0; x < canvas.width; x += tile) {
+          ctx.fillStyle = ((x / tile) + (y / tile)) % 2 === 0 ? '#e8dfd0' : '#dfd4c1';
+          ctx.fillRect(x, y, tile, tile);
+          ctx.strokeStyle = 'rgba(130, 114, 92, 0.22)';
+          ctx.strokeRect(x + 0.5, y + 0.5, tile, tile);
+        }
+      }
+      ctx.strokeStyle = '#9a4332'; ctx.lineWidth = 6; ctx.strokeRect(18, 18, canvas.width - 36, canvas.height - 36);
+      ctx.strokeStyle = '#d3a554'; ctx.lineWidth = 2; ctx.strokeRect(25, 25, canvas.width - 50, canvas.height - 50);
+    }
+
+    function drawPillar(p) {
+      ctx.fillStyle = 'rgba(70, 56, 40, 0.22)';
+      ctx.beginPath(); ctx.ellipse(p.x, p.y + 4, 34, 12, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#c8beae'; ctx.strokeStyle = '#5a4e40'; ctx.lineWidth = 2;
+      ctx.fillRect(p.x - 28, p.y - 14, 56, 18); ctx.strokeRect(p.x - 28, p.y - 14, 56, 18);
+      const grad = ctx.createLinearGradient(p.x - 22, 0, p.x + 22, 0);
+      grad.addColorStop(0, '#78251c'); grad.addColorStop(0.35, '#b63a2a'); grad.addColorStop(1, '#5e1b14');
+      ctx.fillStyle = grad; ctx.fillRect(p.x - 20, p.y - p.h, 40, p.h - 12); ctx.strokeRect(p.x - 20, p.y - p.h, 40, p.h - 12);
+      ctx.fillStyle = '#d9ac56'; ctx.fillRect(p.x - 24, p.y - p.h - 10, 48, 12); ctx.strokeRect(p.x - 24, p.y - p.h - 10, 48, 12);
+    }
+
+    function drawPlayer() {
+      const s = parseFloat(sclEl.value), dw = CELL * s, dh = CELL * s;
+      ctx.fillStyle = 'rgba(58, 45, 32, 0.28)';
+      ctx.beginPath(); ctx.ellipse(player.x, player.y, 34 * s, 11 * s, 0, 0, Math.PI * 2); ctx.fill();
+      if (sprite.complete && sprite.naturalWidth > 0) {
+        ctx.drawImage(sprite, player.frame * CELL, player.dir * CELL, CELL, CELL, player.x - dw / 2, player.y - FOOT_Y * s, dw, dh);
+      }
+    }
+
+    let last = performance.now();
+    function loop(now) {
+      const dt = Math.min(0.05, (now - last) / 1000);
+      last = now;
+      const fps = parseInt(fpsEl.value, 10), spd = parseInt(spdEl.value, 10);
+      document.getElementById('fpsVal').textContent = fps;
+      document.getElementById('spdVal').textContent = spd;
+      document.getElementById('sclVal').textContent = parseFloat(sclEl.value).toFixed(1) + 'x';
+
+      let vx = 0, vy = 0;
+      if (keys['w'] || keys['arrowup']) vy -= 1;
+      if (keys['s'] || keys['arrowdown']) vy += 1;
+      if (keys['a'] || keys['arrowleft']) vx -= 1;
+      if (keys['d'] || keys['arrowright']) vx += 1;
+
+      if (vx === 0 && vy === 0 && autoEl.checked) {
+        const t = route[wp], dx = t.x - player.x, dy = t.y - player.y;
+        if (Math.hypot(dx, dy) < 6) wp = (wp + 1) % route.length;
+        else if (Math.abs(dx) > Math.abs(dy)) vx = Math.sign(dx);
+        else vy = Math.sign(dy);
+      }
+
+      if (vx !== 0 || vy !== 0) {
+        const len = Math.hypot(vx, vy);
+        player.x = Math.max(55, Math.min(canvas.width - 55, player.x + (vx / len) * spd * dt));
+        player.y = Math.max(120, Math.min(canvas.height - 45, player.y + (vy / len) * spd * dt));
+        player.dir = Math.abs(vx) >= Math.abs(vy) ? (vx > 0 ? 1 : 3) : (vy > 0 ? 0 : 2);
+        dirLabel.textContent = ROW_NAMES[player.dir];
+        player.acc += dt * fps;
+        if (player.acc >= 1) { player.frame = (player.frame + Math.floor(player.acc)) % 8; player.acc %= 1; }
+      } else {
+        player.frame = 2; player.acc = 0;
+      }
+
+      drawCourtyard();
+      const drawables = [...pillars.map(p => ({ y: p.y, draw: () => drawPillar(p) })), { y: player.y, draw: drawPlayer }];
+      drawables.sort((a, b) => a.y - b.y);
+      drawables.forEach(item => item.draw());
+      requestAnimationFrame(loop);
+    }
+    requestAnimationFrame(loop);
+  </script>
+</body>
+</html>

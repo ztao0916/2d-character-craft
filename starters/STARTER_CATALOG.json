@@ -1,0 +1,47 @@
+{
+  "version": "1.0",
+  "style": "2026_modern_guofeng_2d",
+  "artDirection": "Smooth high-resolution 2026 modern Chinese mythology (新中式国风) 2D cel-shaded & painterly ink-brush game art (~3.5-head RPG proportions, crisp dark warm-ink lineart, luminous silk & antique-gold shading, ZERO pixelation).",
+  "starters": [
+    {
+      "id": "youth_warrior_nezha",
+      "zhName": "少年战将（哪吒体型 · ~3.5头身）",
+      "enName": "Youth Mythological Warrior (~3.5 heads)",
+      "file": "starters/youth_warrior_nezha.jpg",
+      "recommendedChroma": "green",
+      "chromaReason": "Warm vermilion-red & gold palette has zero green, making #00FF00 chroma-key completely clean.",
+      "bestFor": "Agile young heroes, boy/teen martial artists, fire/red/gold/dark-colored fighters",
+      "restylePrompt": "Create a brand-new RPG game character sprite matching Image 1's EXACT 2026 modern guofeng 2D art style, warm-ink brush lineart weight, luminous cel-shading, ~3.5-head youthful proportions, 3/4 front-right standing stance, and flat #F4EEE2 warm-parchment background with subtle oval ground shadow. STRICTLY NOT pixel art. Redesign into: <YOUR CHARACTER>."
+    },
+    {
+      "id": "maiden_immortal_longnv",
+      "zhName": "仙子少女（小龙女体型 · ~3.5头身）",
+      "enName": "Immortal Maiden / Healer (~3.5 heads)",
+      "file": "starters/maiden_immortal_longnv.jpg",
+      "recommendedChroma": "magenta",
+      "chromaReason": "Aqua-teal / jade-green attire overlaps with green screen; use #FF00FF magenta pose cards to prevent color spill.",
+      "bestFor": "Female protagonists, healers, water/jade/wood mages, graceful flowing-ribbon heroines",
+      "restylePrompt": "Create a brand-new RPG game character sprite matching Image 1's EXACT 2026 modern guofeng 2D art style, warm-ink brush lineart weight, luminous cel-shading, ~3.5-head graceful maiden proportions, 3/4 front-right standing stance, and flat #F4EEE2 warm-parchment background with subtle oval ground shadow. STRICTLY NOT pixel art. Redesign into: <YOUR CHARACTER>."
+    },
+    {
+      "id": "tall_general_yangjian",
+      "zhName": "高挑青年天将（杨戬体型 · ~3.7头身）",
+      "enName": "Tall Celestial General (~3.7 heads)",
+      "file": "starters/tall_general_yangjian.jpg",
+      "recommendedChroma": "green",
+      "chromaReason": "Silver-white, royal-indigo, and gold palette has minimal green (except tiny jade accents — switch to magenta if heavily jade-colored).",
+      "bestFor": "Older heroic warriors, armored generals, swordsmen, cold/noble male leads",
+      "restylePrompt": "Create a brand-new RPG game character sprite matching Image 1's EXACT 2026 modern guofeng 2D art style, warm-ink brush lineart weight, luminous cel-shading, ~3.7-head tall heroic proportions, 3/4 front-right standing stance, and flat #F4EEE2 warm-parchment background with subtle oval ground shadow. STRICTLY NOT pixel art. Redesign into: <YOUR CHARACTER>."
+    },
+    {
+      "id": "elder_daoist_taigong",
+      "zhName": "道家仙长/谋士（姜太公体型 · ~3.5头身）",
+      "enName": "Daoist Elder Strategist (~3.5 heads)",
+      "file": "starters/elder_daoist_taigong.jpg",
+      "recommendedChroma": "magenta",
+      "chromaReason": "Sage-jade Daoist robes contain green; use #FF00FF magenta pose cards for spotless keying.",
+      "bestFor": "Elders, Daoist sages, strategists, village chiefs, robed mages and NPCs",
+      "restylePrompt": "Create a brand-new RPG game character sprite matching Image 1's EXACT 2026 modern guofeng 2D art style, warm-ink brush lineart weight, luminous cel-shading, ~3.5-head dignified elder proportions, 3/4 front-right standing stance, and flat #F4EEE2 warm-parchment background with subtle oval ground shadow. STRICTLY NOT pixel art. Redesign into: <YOUR CHARACTER>."
+    }
+  ]
+}
