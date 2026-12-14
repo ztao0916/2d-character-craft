@@ -6,11 +6,11 @@ chroma-key sheets (green #00FF00 or magenta #FF00FF), aligns all directions to a
 height, exact center_x (zero jump on turn/mirror!), and grounded foot_y baseline.
 
 Outputs:
-  - Godot 4 ready RGBA spritesheet (<name>_<cycle>_4dir_256.png, 2048x1024 for topdown4)
-  - Engine metadata JSON (.meta.json)
+  - Engine-agnostic RGBA spritesheet (<name>_<cycle>_4dir_256.png, 2048x1024 for topdown4)
+  - Engine-neutral metadata JSON (.meta.json)
   - Key-frame visual audit overview PNG
-  - Simultaneous multi-direction 9 FPS animated GIF
-  - Optional standalone HTML5 WASD playable courtyard sandbox (--emit-sandbox)
+  - Simultaneous multi-direction animated GIF
+  - Optional standalone HTML5 WASD playable preview sandbox (--emit-sandbox)
 """
 
 import os
@@ -229,15 +229,19 @@ def assemble(name, cycle, perspective, dir_inputs, out_dir, chroma="green", cell
         "rows": len(row_order),
         "sheetSize": [cell * n_frames, cell * len(row_order)],
         "rowOrder": row_order,
-        "pivot": {"x": cell // 2, "y": foot_y},
-        "godot4": {
+        "pivot": {
+            "x": cell // 2,
+            "y": foot_y,
+            "normalizedX": 0.5,
+            "normalizedYFromTop": round(foot_y / float(cell), 5),
+            "normalizedYFromBottom": round((cell - foot_y) / float(cell), 5),
+            "centeredOffsetY": -(foot_y - cell // 2),
+        },
+        "renderHints": {
             "textureFilter": "Linear",
-            "hframes": n_frames,
-            "vframes": len(row_order),
-            "centered": True,
-            "offsetY": -(foot_y - cell // 2),
+            "mipmaps": True,
             "recommendedFps": rec_fps,
-            "ySortEnabled": True,
+            "ySortByFootPivot": True,
         },
         "qc": qc_summary,
     }

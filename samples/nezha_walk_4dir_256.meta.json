@@ -1,7 +1,9 @@
 {
   "character": "nezha",
+  "cycle": "walk",
   "style": "2026_modern_guofeng_2d",
   "perspective": "topdown4",
+  "chromaUsed": "green",
   "cellSize": 256,
   "columns": 8,
   "rows": 4,
@@ -17,16 +19,17 @@
   ],
   "pivot": {
     "x": 128,
-    "y": 236
+    "y": 236,
+    "normalizedX": 0.5,
+    "normalizedYFromTop": 0.92188,
+    "normalizedYFromBottom": 0.07812,
+    "centeredOffsetY": -108
   },
-  "godot4": {
+  "renderHints": {
     "textureFilter": "Linear",
-    "hframes": 8,
-    "vframes": 4,
-    "centered": true,
-    "offsetY": -108,
+    "mipmaps": true,
     "recommendedFps": 9,
-    "ySortEnabled": true
+    "ySortByFootPivot": true
   },
   "qc": {
     "S": {

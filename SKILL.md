@@ -4,17 +4,18 @@ description: >-
   Use this skill whenever the user wants to create, restyle, animate, or assemble
   2026 modern high-resolution 2D hand-painted Guofeng (新中式国风 / 封神 / 仙侠 / 武侠)
   game character sprite sheets (NON-PIXEL ART — smooth ink-brush cel-shaded 256x256
-  RGBA sprites for Godot 4, Unity, or Phaser) with 4-direction Top-Down (topdown4) or
-  8-direction Isometric (iso8) idle/walk/run cycles, turn-based battle portraits, or
-  everyday NPC actions. Combines 4 unified Guofeng body-archetype Style Starters with
-  smoothed CC0 2-Bone IK gait skeletons, automatic green/magenta chroma-key selection,
-  anti-neck-twist side-profile rules, smooth anti-aliased alpha matting + despill,
-  auto-mirroring sprite assembly, and an interactive HTML5 WASD sandbox.
+  RGBA sprites, engine-agnostic for any 2D game engine or mini-game runtime) with
+  4-direction Top-Down (topdown4) or 8-direction Isometric (iso8) idle/walk/run cycles,
+  turn-based battle portraits, or everyday NPC actions. Combines 4 unified Guofeng
+  body-archetype Style Starters with smoothed CC0 2-Bone IK gait skeletons, automatic
+  green/magenta chroma-key selection, anti-neck-twist side-profile rules, smooth
+  anti-aliased alpha matting + despill, auto-mirroring sprite assembly, and an
+  interactive HTML5 WASD preview sandbox.
 ---
 
 # Modern 2D Character Craft (`2d-character-craft`)
 
-**Pick a 2026 Modern Guofeng 2D Starter → Restyle into Your Character → Stamp onto Smoothed CC0 2-Bone IK Pose Cards (ZERO Pixelation!) → Anti-Aliased Alpha Matte & Auto-Assemble a Godot 4 Ready `256×256` Sprite Sheet.**
+**Pick a 2026 Modern Guofeng 2D Starter → Restyle into Your Character → Stamp onto Smoothed CC0 2-Bone IK Pose Cards (ZERO Pixelation!) → Anti-Aliased Alpha Matte & Auto-Assemble an Engine-Agnostic `256×256` RGBA Sprite Sheet.**
 
 - **What makes this different from pixel-art pipelines?** It reuses the exact analytic **CC0 2-Bone IK gait skeletons** (Richard Williams Contact/Down/Passing/Up curves, Bright Silver = Right limb / Deep Slate = Left limb) smoothed into non-pixelated `1600×1200` `2×4` pose guides — keeping **100% smooth 2026 modern hand-painted Guofeng ink-brush & cel-shaded illustration craft** (`256×256` RGBA per cell, `Linear` texture filter) with **ZERO pixelation**!
 - **Generation Budget**: Only **1 image call per canonical direction** (`4:3` `2×4` = all 8 frames in one shot):
@@ -92,7 +93,7 @@ python <SKILL_DIR>/scripts/assemble_modern2d_sheet.py \
   --emit-sandbox
 ```
 - Inspect the generated `<char>_walk_overview.png` (`read_file`) to confirm zero green/magenta halo, consistent height across rows, and grounded feet on the red `foot_y=236` line.
-- Hand the user `<char>_walk_4dir_256.png`, `<char>_walk_9fps.gif`, `sandbox_<char>.html`, and exact Godot 4 import settings from [godot4-guide.md](./references/godot4-guide.md).
+- Hand the user `<char>_walk_4dir_256.png`, `<char>_walk_4dir_256.meta.json`, `<char>_walk_9fps.gif`, `sandbox_<char>.html`, and generic slicing/pivot parameters from [engine-import-guide.md](./references/engine-import-guide.md).
 
 ---
 
